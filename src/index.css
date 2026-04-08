@@ -1,0 +1,56 @@
+:root {
+  --font-family: 'Outfit', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --bg-color: #f7f9fc;
+  --panel-bg: #ffffff;
+  --text-primary: #1a1f36;
+  --text-secondary: #697386;
+  --accent-color: #635bff;
+  --accent-hover: #0a2540;
+  --border-color: #e3e8ee;
+  
+  --highlight-bg: #e0e6ff;
+  --highlight-text: #0a2540;
+  
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input, button, textarea {
+  font-family: var(--font-family);
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  #root {
+    padding: 1rem;
+    align-items: flex-start;
+  }
+}

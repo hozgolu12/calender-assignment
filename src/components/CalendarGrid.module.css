@@ -1,0 +1,119 @@
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.5rem;
+}
+
+.weekDay {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem 0;
+}
+
+.dayWrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+  cursor: pointer;
+}
+
+.dayWrapper::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  background-color: transparent;
+  z-index: 1;
+  transition: background-color 0.2s ease;
+}
+
+.dayWrapper.inRange::before {
+  background-color: var(--highlight-bg);
+}
+
+.dayWrapper.rangeStart::before {
+  left: 50%;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+.dayWrapper.rangeEnd::before {
+  right: 50%;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.dayCell {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 500;
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+.dayCell:hover {
+  background-color: var(--border-color);
+}
+
+.dayWrapper.inRange .dayCell:hover {
+  background-color: transparent;
+}
+
+.offsetMonth {
+  color: var(--text-secondary);
+  opacity: 0.5;
+}
+
+.today {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.today::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+}
+
+.selected {
+  background-color: var(--accent-color) !important;
+  color: white !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.today.selected {
+  color: white;
+}
+
+.today.selected::after {
+  background-color: white;
+}
