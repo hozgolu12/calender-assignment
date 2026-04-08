@@ -7,10 +7,10 @@ import { format } from 'date-fns';
 import styles from './CalendarLayout.module.css';
 
 const images = {
-  spring: 'https://images.unsplash.com/photo-1490750967868-8f7d4c5ce7cb?auto=format&fit=crop&w=800&q=80',
+  spring: 'https://images.unsplash.com/photo-1464047736614-af63643285bf?auto=format&fit=crop&w=800&q=80',
   summer: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
   autumn: 'https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=800&q=80',
-  winter: 'https://images.unsplash.com/photo-1445548691888-29007f30df93?auto=format&fit=crop&w=800&q=80',
+  winter: 'https://images.unsplash.com/photo-1478265409131-1f65c88f965c?auto=format&fit=crop&w=800&q=80',
 };
 
 const getSeasonImage = (date: Date) => {
