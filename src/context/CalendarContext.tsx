@@ -23,10 +23,39 @@ interface CalendarContextType {
 const CalendarContext = createContext<CalendarContextType | undefined>(undefined);
 
 export const CalendarProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [selectionStart, setSelectionStart] = useState<Date | null>(null);
-  const [selectionEnd, setSelectionEnd] = useState<Date | null>(null);
+  const [currentDate, setCurrentDate] = useState<Date>(() => {
+    const saved = localStorage.getItem('calendar_currentDate');
+    return saved ? new Date(saved) : new Date();
+  });
+  const [selectionStart, setSelectionStart] = useState<Date | null>(() => {
+    const saved = localStorage.getItem('calendar_selectionStart');
+    return saved ? new Date(saved) : null;
+  });
+  const [selectionEnd, setSelectionEnd] = useState<Date | null>(() => {
+    const saved = localStorage.getItem('calendar_selectionEnd');
+    return saved ? new Date(saved) : null;
+  });
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem('calendar_currentDate', currentDate.toISOString());
+  }, [currentDate]);
+
+  useEffect(() => {
+    if (selectionStart) {
+      localStorage.setItem('calendar_selectionStart', selectionStart.toISOString());
+    } else {
+      localStorage.removeItem('calendar_selectionStart');
+    }
+  }, [selectionStart]);
+
+  useEffect(() => {
+    if (selectionEnd) {
+      localStorage.setItem('calendar_selectionEnd', selectionEnd.toISOString());
+    } else {
+      localStorage.removeItem('calendar_selectionEnd');
+    }
+  }, [selectionEnd]);
 
   const [notes, setNotes] = useState<Note[]>(() => {
     const saved = localStorage.getItem('calendar_notes');
